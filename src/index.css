@@ -1,0 +1,166 @@
+@import "tailwindcss";
+
+:root {
+  --up-green: #006837;
+  --up-green-dark: #004d28;
+  --up-surface: #ffffff;
+  --up-surface-muted: #f4f8f5;
+  --up-text: #111827;
+  --up-text-muted: #1f2937;
+  --up-border: #006837;
+  --up-border-subtle: #374151;
+  --up-danger: #8b0000;
+  --up-danger-bg: #fff5f5;
+  --up-focus: #004d28;
+}
+
+html {
+  font-size: 18px;
+  scroll-behavior: smooth;
+}
+
+html[data-font-size="normal"] {
+  font-size: 18px;
+}
+
+html[data-font-size="large"] {
+  font-size: 22px;
+}
+
+html[data-font-size="xlarge"] {
+  font-size: 26px;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  background-color: var(--up-surface);
+  color: var(--up-text);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Skip link for keyboard and screen reader users */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: #004d28;
+  color: #ffffff;
+  padding: 1rem 1.25rem;
+  font-weight: 700;
+  text-decoration: underline;
+  border: 3px solid #ffffff;
+  min-height: 48px;
+}
+
+.skip-link:focus {
+  left: 0.75rem;
+  top: 0.75rem;
+}
+
+/* Clear, unmistakable AAA focus outlines */
+:focus-visible {
+  outline: 4px solid #004d28;
+  outline-offset: 3px;
+}
+
+/* Minimum 48x48px interactive target baseline */
+.touch-target {
+  min-height: 48px;
+  min-width: 48px;
+}
+
+/* High Contrast Mode: pure #000000 background, #FFFF00 bright yellow text, #FFFFFF borders */
+html.high-contrast {
+  --up-green: #000000;
+  --up-green-dark: #000000;
+  --up-surface: #000000;
+  --up-surface-muted: #000000;
+  --up-text: #ffff00;
+  --up-text-muted: #ffff00;
+  --up-border: #ffffff;
+  --up-border-subtle: #ffffff;
+  --up-danger: #ffff00;
+  --up-danger-bg: #000000;
+  --up-focus: #ffffff;
+}
+
+html.high-contrast body,
+html.high-contrast main,
+html.high-contrast header,
+html.high-contrast nav,
+html.high-contrast section,
+html.high-contrast article,
+html.high-contrast footer,
+html.high-contrast div,
+html.high-contrast aside {
+  background-color: #000000 !important;
+  color: #ffff00 !important;
+  border-color: #ffffff !important;
+}
+
+html.high-contrast a,
+html.high-contrast p,
+html.high-contrast span,
+html.high-contrast label,
+html.high-contrast h1,
+html.high-contrast h2,
+html.high-contrast h3,
+html.high-contrast h4,
+html.high-contrast li,
+html.high-contrast td,
+html.high-contrast th,
+html.high-contrast strong {
+  color: #ffff00 !important;
+}
+
+html.high-contrast input,
+html.high-contrast select,
+html.high-contrast textarea {
+  background-color: #000000 !important;
+  color: #ffff00 !important;
+  border: 2px solid #ffffff !important;
+}
+
+html.high-contrast input::placeholder,
+html.high-contrast textarea::placeholder {
+  color: #ffff00 !important;
+  opacity: 0.85;
+}
+
+html.high-contrast button {
+  background-color: #000000 !important;
+  color: #ffff00 !important;
+  border: 2px solid #ffffff !important;
+}
+
+html.high-contrast button[aria-pressed="true"],
+html.high-contrast button[aria-selected="true"],
+html.high-contrast button[aria-checked="true"],
+html.high-contrast .hc-selected {
+  background-color: #ffff00 !important;
+  color: #000000 !important;
+  border: 3px solid #ffffff !important;
+}
+
+html.high-contrast button[aria-pressed="true"] *,
+html.high-contrast button[aria-selected="true"] *,
+html.high-contrast button[aria-checked="true"] *,
+html.high-contrast .hc-selected * {
+  color: #000000 !important;
+}
+
+html.high-contrast :focus-visible {
+  outline: 4px solid #ffffff !important;
+  outline-offset: 3px !important;
+}
+
+html.high-contrast .skip-link {
+  background-color: #ffff00 !important;
+  color: #000000 !important;
+  border: 3px solid #ffffff !important;
+}
