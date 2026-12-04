@@ -29,6 +29,16 @@ export function getBackendMode(): 'supabase' | 'local' {
   return isSupabaseConfigured() ? 'supabase' : 'local';
 }
 
+async function parseApiJson<T>(res: Response): Promise<T> {
+  const contentType = res.headers.get('content-type') || '';
+  if (!contentType.includes('application/json')) {
+    throw new Error(
+      'No hay servidor local activo ni conexión configurada con Supabase. Configura VITE_SUPABASE_URL y VITE_SUPABASE_ANON_KEY en las variables de entorno.',
+    );
+  }
+  return (await res.json()) as T;
+}
+
 // ---------------------------------------------------------------------------
 // Attendee Operations
 // ---------------------------------------------------------------------------
@@ -72,13 +82,13 @@ export async function fetchAttendeeAgendaByDni(
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ dni: rawDni }),
     });
-    const data = await res.json();
+    const data = await parseApiJson<{ error?: string } & AttendeeAgenda>(res);
     if (!res.ok) {
       throw new Error(
         data.error || 'No se pudo acceder con ese número de DNI.',
       );
     }
-    return data as AttendeeAgenda;
+    return data;
   }
 
   const supabase = getSupabaseClient()!;
@@ -320,11 +330,11 @@ export async function loginAdmin(password: string): Promise<string> {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ password }),
     });
-    const data = await res.json();
-    if (!res.ok) {
+    const data = await parseApiJson<{ error?: string; token?: string }>(res);
+    if (!res.ok || !data.token) {
       throw new Error(data.error || 'Contraseña incorrecta.');
     }
-    return data.token as string;
+    return data.token;
   }
 
   const supabase = getSupabaseClient()!;
